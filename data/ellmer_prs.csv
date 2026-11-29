@@ -35,18 +35,18 @@ DeepSeek's custom assistant serializer also dropped thinking that ellmer had alr
 - `R CMD check --no-manual` completed with 0 errors, 0 warnings, and 0 notes.
 ",songyue-chen,,open,FALSE,2026-11-15T18:21:41Z,2026-11-25T21:58:03Z,https://github.com/tidyverse/ellmer/pull/1229
 1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-11-13T18:19:53Z,https://github.com/tidyverse/ellmer/pull/1228
-1215,fix(aws): count cache-write tokens as input tokens in chat_aws_bedrock(),"`chat_aws_bedrock()` under-reports input tokens (and therefore cost) whenever a request writes to the prompt cache.
+1215,fix(aws): count cache-write tokens as input tokens in chat_aws_bedrock(),"`chat_aws_bedrock()` under-reports input tokens whenever a request writes to the prompt cache.
 
 **Cause:** the Bedrock Converse `usage` object reports `cacheWriteInputTokens` separately from `inputTokens`. `value_tokens()` for `ProviderAWSBedrock` only read `inputTokens` and `cacheReadInputTokens`, so cache-write tokens were never counted. `chat_anthropic()` already adds `cache_creation_input_tokens` to `input`.
 
-**Fix:** add `cacheWriteInputTokens` to `input` in `value_tokens()`, plus a NEWS entry.
+**Fix:** add `cacheWriteInputTokens` to `input` in `value_tokens()`, plus a NEWS entry. Cache reads stay in `cached_input`. `get_cost()` prices these tokens at the standard input rate, as the `chat_aws_bedrock()` docs already note, so it is still a lower bound for models that charge a cache-write premium.
 
 **Test:** new unit test in `test-provider-aws.R` feeding a usage list with cache-write tokens (fails before, passes after).
 
 Related to #1194 (same family of token-accounting fixes).
 
 _Disclosure: this change was prepared with an AI coding agent (Claude)._
-",pcbeingused333,,open,FALSE,2026-11-05T14:59:44Z,2026-11-08T08:53:29Z,https://github.com/tidyverse/ellmer/pull/1215
+",pcbeingused333,,open,FALSE,2026-11-05T14:59:44Z,2026-11-29T12:28:11Z,https://github.com/tidyverse/ellmer/pull/1215
 1201,adding llamacpp & updating docs,"- adding new provider, llama.cpp
 - upd docs
 - upd NEWS
