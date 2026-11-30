@@ -1,6 +1,6 @@
 number,title,body,user,labels,state,draft,created_at,updated_at,url
-1233,Update VCR skill trigger to make broader,Closes #1158 ,thisisnic,,open,FALSE,2026-11-20T22:39:49Z,2026-11-21T14:58:18Z,https://github.com/tidyverse/ellmer/pull/1233
-1232,Make tests which return dates less ambiguous,Fixes #1127 ,thisisnic,,open,FALSE,2026-11-20T22:34:48Z,2026-11-21T14:57:55Z,https://github.com/tidyverse/ellmer/pull/1232
+1233,Update VCR skill trigger to make broader,Closes #1158 ,thisisnic,,open,FALSE,2026-11-20T22:39:49Z,2026-11-30T10:25:41Z,https://github.com/tidyverse/ellmer/pull/1233
+1232,Make tests which return dates less ambiguous,Fixes #1127 ,thisisnic,,open,FALSE,2026-11-20T22:34:48Z,2026-11-30T17:17:49Z,https://github.com/tidyverse/ellmer/pull/1232
 1230,chore: test against r-lib/coro#81,"Do not merge. This draft runs ellmer's CI against [r-lib/coro#81](https://github.com/r-lib/coro/issues/81).
 
 [r-lib/coro#81](https://github.com/r-lib/coro/issues/81) makes `coro::async()` functions reject their promise for errors thrown before the first `await()`, instead of throwing from the call. Before, the same `stop()` was reported in two different ways depending on where it sat in the function body.
@@ -23,18 +23,7 @@ With concurrent tool calls, if an `on_tool_request` callback throws an error tha
 * After: each tool call returns a rejected promise, so the callback runs for every tool request before `promise_all()` rejects with the first error. Tools are still not called.
 
 The error that reaches the user is the same.",schloerke,,open,TRUE,2026-11-18T21:51:20Z,2026-11-18T21:51:20Z,https://github.com/tidyverse/ellmer/pull/1230
-1229,Support DeepSeek reasoning effort and preserve thinking history,"On `main`, `chat_deepseek(params = params(reasoning_effort = ""max""))` warns that the parameter is unsupported and drops it. This PR forwards the standard parameter to DeepSeek. The existing `api_args = list(reasoning_effort = ""max"")` workaround also works. The updated help documents the [effort settings and their defaults](https://api-docs.deepseek.com/api/create-chat-completion/).
-
-DeepSeek's custom assistant serializer also dropped thinking that ellmer had already captured. This PR removes the DeepSeek `ContentText` and `Turn` serializers and enables `preserve_thinking` in `chat_deepseek()`. The shared OpenAI-compatible serializer uses the DeepSeek field name from #1045 and includes `reasoning_content` alongside text answers and tool calls. This updates the earlier DeepSeek behavior described in #972 to follow the [current thinking guide](https://api-docs.deepseek.com/guides/thinking_mode/#tool-calls).
-
-### Validation
-
-- Inspected streaming and non-streaming request bodies built by ellmer. Both contained `""reasoning_effort"": ""max""` and preserved reasoning on the assistant tool call and the subsequent text answer.
-- The full development suite passed on R 4.4.0/macOS with 1,755 expectations and 158 skips. Four live DeepSeek tests skipped because `DEEPSEEK_API_KEY` was unset. The [reviewer reported successful live checks](https://github.com/tidyverse/ellmer/pull/1229#discussion_r4648834207) of the shared serializer on `deepseek-flash` and `deepseek-v4-pro`.
-- Regenerated the help with roxygen2 8.1.0. Air formatting, `git diff --check`, and `pkgdown::check_pkgdown()` passed.
-- `R CMD check --no-manual` completed with 0 errors, 0 warnings, and 0 notes.
-",songyue-chen,,open,FALSE,2026-11-15T18:21:41Z,2026-11-25T21:58:03Z,https://github.com/tidyverse/ellmer/pull/1229
-1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-11-13T18:19:53Z,https://github.com/tidyverse/ellmer/pull/1228
+1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-11-30T10:24:57Z,https://github.com/tidyverse/ellmer/pull/1228
 1215,fix(aws): count cache-write tokens as input tokens in chat_aws_bedrock(),"`chat_aws_bedrock()` under-reports input tokens whenever a request writes to the prompt cache.
 
 **Cause:** the Bedrock Converse `usage` object reports `cacheWriteInputTokens` separately from `inputTokens`. `value_tokens()` for `ProviderAWSBedrock` only read `inputTokens` and `cacheReadInputTokens`, so cache-write tokens were never counted. `chat_anthropic()` already adds `cache_creation_input_tokens` to `input`.
@@ -46,7 +35,7 @@ DeepSeek's custom assistant serializer also dropped thinking that ellmer had alr
 Related to #1194 (same family of token-accounting fixes).
 
 _Disclosure: this change was prepared with an AI coding agent (Claude)._
-",pcbeingused333,,open,FALSE,2026-11-05T14:59:44Z,2026-11-29T12:28:11Z,https://github.com/tidyverse/ellmer/pull/1215
+",pcbeingused33,,open,FALSE,2026-11-05T14:59:44Z,2026-11-30T17:03:29Z,https://github.com/tidyverse/ellmer/pull/1215
 1201,adding llamacpp & updating docs,"- adding new provider, llama.cpp
 - upd docs
 - upd NEWS
