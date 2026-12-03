@@ -1,6 +1,6 @@
 number,title,body,user,labels,state,draft,created_at,updated_at,url
-1233,Update VCR skill trigger to make broader,Closes #1158 ,thisisnic,,open,FALSE,2026-11-20T22:39:49Z,2026-11-30T10:25:41Z,https://github.com/tidyverse/ellmer/pull/1233
-1232,Make tests which return dates less ambiguous,Fixes #1127 ,thisisnic,,open,FALSE,2026-11-20T22:34:48Z,2026-11-30T17:17:49Z,https://github.com/tidyverse/ellmer/pull/1232
+1233,Update VCR skill trigger to make broader,Closes #1158 ,thisisnic,,open,FALSE,2026-11-20T22:39:49Z,2026-12-02T23:27:03Z,https://github.com/tidyverse/ellmer/pull/1233
+1232,Make tests which return dates less ambiguous,Fixes #1127 ,thisisnic,,open,FALSE,2026-11-20T22:34:48Z,2026-12-02T23:27:36Z,https://github.com/tidyverse/ellmer/pull/1232
 1230,chore: test against r-lib/coro#81,"Do not merge. This draft runs ellmer's CI against [r-lib/coro#81](https://github.com/r-lib/coro/issues/81).
 
 [r-lib/coro#81](https://github.com/r-lib/coro/issues/81) makes `coro::async()` functions reject their promise for errors thrown before the first `await()`, instead of throwing from the call. Before, the same `stop()` was reported in two different ways depending on where it sat in the function body.
@@ -23,7 +23,7 @@ With concurrent tool calls, if an `on_tool_request` callback throws an error tha
 * After: each tool call returns a rejected promise, so the callback runs for every tool request before `promise_all()` rejects with the first error. Tools are still not called.
 
 The error that reaches the user is the same.",schloerke,,open,TRUE,2026-11-18T21:51:20Z,2026-11-18T21:51:20Z,https://github.com/tidyverse/ellmer/pull/1230
-1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-11-30T10:24:57Z,https://github.com/tidyverse/ellmer/pull/1228
+1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-12-03T04:39:26Z,https://github.com/tidyverse/ellmer/pull/1228
 1215,fix(aws): count cache-write tokens as input tokens in chat_aws_bedrock(),"`chat_aws_bedrock()` under-reports input tokens whenever a request writes to the prompt cache.
 
 **Cause:** the Bedrock Converse `usage` object reports `cacheWriteInputTokens` separately from `inputTokens`. `value_tokens()` for `ProviderAWSBedrock` only read `inputTokens` and `cacheReadInputTokens`, so cache-write tokens were never counted. `chat_anthropic()` already adds `cache_creation_input_tokens` to `input`.
