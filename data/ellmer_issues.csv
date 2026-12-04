@@ -1,4 +1,10 @@
 number,title,body,user,labels,state,created_at,updated_at,comments,url,linked_prs
+1241,"`chat_deepseek()` docs say images are not supported, but they work","The known limitations for `chat_deepseek()` say ""Images are not supported"", but `content_image_url()` and `content_image_file()` both work with `deepseek-flash`. The docs should be updated and the commented-out image tests in `test-provider-deepseek.R` turned back on.
+
+PDFs are the real gap: `content_pdf_file()` fails with ""HTTP 400 Bad Request: file must have a file_id or file_data"", so that should be listed as the limitation instead.
+",thisisnic,bug,open,2026-12-04T11:54:29Z,2026-12-04T12:22:47Z,0,https://github.com/tidyverse/ellmer/issues/1241,1244
+1240,`chat_posit()` reports batch support but the gateway has no batches endpoint,"`chat_posit()` with a Claude model inherits batch support from the Anthropic provider, so `batch_chat()` tries to submit and fails with ""HTTP 404 Not Found"" from `https://gateway.posit.ai/anthropic/v1/messages/batches`. It should report no batch support, the same way the file methods are already switched off for the gateway, so users get a clear error up front.
+",thisisnic,bug,open,2026-12-04T11:54:26Z,2026-12-04T12:13:38Z,0,https://github.com/tidyverse/ellmer/issues/1240,1243
 1239,Allow on_tool_request() / on_tool_result() callbacks to modify the request and result?,"Would you be open to letting `on_tool_request()` / `on_tool_result()` callbacks modify the request and result?
 
 Currently a request callback can reject a call and a result callback can observe a result, but neither can change them. I've been wanting this to redact sensitive values from a tool's arguments or result before the model sees them, and at the moment I do it by replacing the function inside each `ToolDef` (`S7::S7_data(tool) <- wrapper`), which feels fragile.
@@ -108,7 +114,7 @@ loaded via a namespace (and not attached):
 ```
 
 ",zmeers,feature,open,2026-11-13T04:03:39Z,2026-11-13T15:55:34Z,2,https://github.com/tidyverse/ellmer/issues/1227,
-1226,Posit price list is missing the default model `claude-sonnet-5-5`,"`chat_posit()` defaults to `claude-sonnet-5-5`, but the Posit prices in `data-raw/prices.R` are derived from a hard-coded list of Claude models that stops at Sonnet 4.6 and Fable 5, so there is no price for the default model and cost estimates come back empty. Adding `claude-sonnet-5-5` to that list and letting the weekly price update regenerate the snapshot should fix it.",thisisnic,bug,open,2026-11-09T19:07:08Z,2026-11-13T16:27:29Z,3,https://github.com/tidyverse/ellmer/issues/1226,
+1226,Posit price list is missing the default model `claude-sonnet-5-5`,"`chat_posit()` defaults to `claude-sonnet-5-5`, but the Posit prices in `data-raw/prices.R` are derived from a hard-coded list of Claude models that stops at Sonnet 4.6 and Fable 5, so there is no price for the default model and cost estimates come back empty. Adding `claude-sonnet-5-5` to that list and letting the weekly price update regenerate the snapshot should fix it.",thisisnic,bug,open,2026-11-09T19:07:08Z,2026-12-04T12:06:39Z,3,https://github.com/tidyverse/ellmer/issues/1226,1242
 1220,Add clear guidance on testing,"As discussed in https://github.com/tidyverse/ellmer/pull/1192,  as people are using agents for writing tests, there's ambiguity in terms of how much it should be tested and exactly what we want to test.
 
 It would be useful, whether in a `CONTRIBUTING.md` or an `AGENTS.md` to have a clear explanation of test approach in ellmer, so that our approach is unambiguous.
@@ -162,7 +168,7 @@ Would you consider:
 
 Happy to send a PR for (2) if the direction sounds right.
 ",simxnherrera,feature,open,2026-10-06T17:05:08Z,2026-10-07T10:51:49Z,0,https://github.com/tidyverse/ellmer/issues/1173,
-1172,OAuth auth for OpenRouter,https://openrouter.ai/docs/guides/overview/auth/oauth,hadley,feature,open,2026-10-02T20:31:50Z,2026-10-07T10:51:54Z,0,https://github.com/tidyverse/ellmer/issues/1172,1177
+1172,OAuth auth for OpenRouter,https://openrouter.ai/docs/guides/overview/auth/oauth,hadley,feature,open,2026-10-02T20:31:50Z,2026-12-04T11:46:36Z,0,https://github.com/tidyverse/ellmer/issues/1172,1177
 1166,Should pricing data keep rates for deprecated models?,"## What happened
 
 The weekly model-data update on `main` (215c4bdc, 2026-09-28) removed 122 provider/model pairs from ellmer's pricing data. It happened because LiteLLM, our upstream source, removed 333 entries that were past their `deprecation_date` in a single cleanup commit: [BerriAI/litellm@075536e](https://github.com/BerriAI/litellm/commit/075536eca1a247bbab78d7992275a176875b96ae) (#42435 upstream). We use LiteLLM's data as a whole, so the removals carried straight over to ellmer.
@@ -203,9 +209,6 @@ Should ellmer's pricing data include historical rates for models after they're d
 
 Which do we prefer? If we keep historical rates, a follow-up question is whether upstream *price changes* for existing models should overwrite our values, or whether we only fill in models that went missing.
 ",gadenbuie,,open,2026-09-28T13:42:13Z,2026-09-28T15:32:44Z,1,https://github.com/tidyverse/ellmer/issues/1166,
-1158,Make the http-mocking skill trigger for any provider test work,"The `http-mocking` skill's description says to use it ""when adding or modifying provider tests that make real API calls, recording new cassettes, creating `chat_*_test()` helper functions for new providers, or setting up vcr cassettes"". In practice that means it only triggers once you've already decided a test needs HTTP, but much of its value is the guidance on when *not* to use vcr and how to test request formatting and parsing with constructed objects instead. While working on #1155 the skill wasn't loaded until I asked for it explicitly, after several provider tests had already been written.
-
-Suggest broadening the description to trigger whenever provider tests are being written or changed, e.g. ""Use when writing or modifying any test for a `chat_*()` provider, whether or not it makes HTTP requests, to decide between vcr cassettes, constructed objects and `mocked_chat()`.""",thisisnic,upkeep,open,2026-09-25T09:46:32Z,2026-09-25T09:46:32Z,0,https://github.com/tidyverse/ellmer/issues/1158,1233
 1152,Support for server-side provider-native compaction?,"I understand that `ellmer` does not support compaction, and instead provides an entry point for the user to write manual auto-compaction as a callback (#1051, #1052). For client-side compaction, it's an insightful and elegant solution, and I fully agree the approach. But for server-side compaction callable through provider APIs, would you be open to considering native support in `ellmer`? Examples:
 
 * https://platform.claude.com/docs/en/build-with-claude/compaction
@@ -366,7 +369,6 @@ One implementation note: tool search introduces `tool_search_call` and `tool_sea
 
 Happy to open a PR if this is a direction you would take.
 ",nbenn,feature,open,2026-09-03T08:53:23Z,2026-09-15T16:32:53Z,0,https://github.com/tidyverse/ellmer/issues/1128,
-1127,Make date format prompt unambiguous in `test_tools_simple()`,"Running the live Databricks tests with the new default model (`databricks-claude-sonnet-5`), the ""supports tool calling"" test failed because the model reformatted the tool result ""2024-01-01"" as ""2024-1-1"" in its reply. The `test_tools_simple()` helper in `tests/testthat/helper-provider.R` asks for the date ""in Y-M-D format"", which doesn't say anything about zero padding, but then uses `expect_match(result, ""2024-01-01"")`. Asking for ""YYYY-MM-DD format"" instead should make the expected output unambiguous without loosening the check.",thisisnic,upkeep,open,2026-09-03T08:01:11Z,2026-09-03T09:44:10Z,0,https://github.com/tidyverse/ellmer/issues/1127,1232
 1126,"`parallel_chat_structured()` returns an ordinary row, with no `.error`, for a response cut off at `max_tokens`","## Summary
 
 `chat_structured()` raises an error when a response is truncated (#867, since 0.4.2), via `check_finish_reason()`. `parallel_chat_structured()` and `batch_chat_structured()` do not. `parallel_turns()` builds the turns and `multi_convert()` converts them without looking at `turn@finish_reason`, so a response that hit `max_tokens` comes back as an ordinary row: `NA` scalars, or a zero-row tibble for an array property, no `.error`, and the request billed in full. The turns are then discarded, so the caller cannot recover the finish reason afterwards.
@@ -457,17 +459,6 @@ This is a sibling of #1121, which asks for extraction failures to be recorded in
 Context: [quallmer](https://github.com/quallmer/quallmer) reports per-unit failures from `.error` and needed this for quallmer/quallmer#153. Our interim fix infers a cut from `include_tokens` when the caller declared `max_tokens` itself, which cannot see a provider default limit. Happy to send a PR if the direction is acceptable.
 
 Session info: ellmer 0.4.2, R 4.6.1, macOS.",kbenoit,bug,open,2026-09-03T06:59:39Z,2026-09-25T09:37:15Z,4,https://github.com/tidyverse/ellmer/issues/1126,
-1124,Add `release_bullets()` for ellmer-specific release tasks,"usethis::use_release_issue() picks up an unexported `release_bullets()` function and adds its items to the ""Prepare for release"" section of the release issue (see https://usethis.r-lib.org/reference/use_release_issue.html). We should add one to ellmer:
-
-```r
-release_bullets <- function() {
-  c(
-    ""Review the default model for each provider and update to a current, reasonably priced model where appropriate"",
-    ""Re-record VCR cassettes in `tests/testthat/_vcr/`, `tests/testthat/batch/`, `vignettes/_vcr/`, and `inst/_vcr/` if any default model changed""
-  )
-}
-```
-",thisisnic,upkeep,open,2026-09-03T05:18:39Z,2026-09-04T13:13:56Z,1,https://github.com/tidyverse/ellmer/issues/1124,1228
 1123,Advance deprecations for 0.6.0,"The following deprecations should move to `deprecate_stop()` in 0.6.0.
 
 Deprecated in 0.3.2:
@@ -559,13 +550,12 @@ Populate `.error` for extraction failures as well as request failures, so the co
 Context: we hit this in [quallmer](https://github.com/quallmer/quallmer), which reports per-unit failures from `.error` (quallmer/quallmer#132). Our interim fix is a calling handler around the structured call that parses the `* <row>: <message>` lines of the warning back into `.error`, with a test pinned against `multi_convert()` so a format change fails our suite. That works, but it is a reconstruction of information ellmer already had. Happy to send a PR if the direction is acceptable.
 
 Session info: ellmer 0.4.2, R 4.6.1, macOS.",kbenoit,bug,open,2026-09-03T01:52:37Z,2026-09-15T16:02:19Z,0,https://github.com/tidyverse/ellmer/issues/1121,1163
-1088,Assorted provider gaps found while auditing feature support,"While auditing feature support across the official providers, 🤖 found a few apparent bugs. Status after investigating each:
+1088,`chat_aws_bedrock()` doesn't stream thinking with the Converse API,"When thinking is enabled, `chat_aws_bedrock()` on the default Converse API only streams text. The thinking is included in the finished turn, but none of it arrives while streaming, unlike `chat_anthropic()`, which streams thinking as it is generated.
 
-- **Confirmed:** `chat_deepseek()` silently drops non-text user content: `as_json(Turn)` (R/provider-deepseek.R:105) keeps only `ContentText`, so images and PDFs are discarded without a warning and the model never sees them. Verified empirically. Images are a documented limitation, but we should error (like Snowflake does) rather than silently drop. Straightforward fix.
-- **Confirmed:** `chat_aws_bedrock()` doesn't stream thinking: `stream_content()` (R/provider-aws.R:344) only emits `ContentText` live; `reasoningContent` deltas are accumulated in `stream_merge_chunks()` but never emitted, so thinking only appears in the completed turn. Inconsistent with the direct Claude provider, which streams `ContentThinking` (R/provider-claude.R:323). Straightforward fix.
-- **Confirmed unverified inheritance:** `chat_posit()` inherits `has_batch_support = TRUE` from `ProviderAnthropic`, so `batch_chat()` will POST to `{gateway}/anthropic/v1/messages/batches` with no verification that the gateway supports that endpoint. chatlas notes the gateway doesn't proxy the beta Files API, so incomplete endpoint coverage is plausible; chatlas appears to have the same inheritance. Needs a live test against the gateway (or confirmation from Posit folks); if unsupported the fix is a one-line override.
-- **Feature gap, not a bug:** `google_upload()` is hardcoded to the Gemini endpoint (R/provider-google-upload.R:31), and this is more than parameterization: Vertex has no Files API equivalent and expects Cloud Storage URIs instead, so Vertex audio/video support is new functionality (e.g. accepting `gs://` URIs). The docs already note it's Gemini specific. Should be split into a separate feature request.
-",thisisnic,bug,open,2026-08-13T14:30:24Z,2026-09-15T18:32:10Z,0,https://github.com/tidyverse/ellmer/issues/1088,
+Checked with `chat$stream(stream = ""content"")` on `us.anthropic.claude-sonnet-4-5-20250929-v1:0`: 17 `ContentText` chunks and no `ContentThinking` chunks, while the final turn has one of each.
+
+The other items originally listed here have moved to #1240 (`chat_posit()` batch support) and #1241 (`chat_deepseek()` images and PDFs). The Vertex file upload item is already handled: `file_upload()` now errors with a pointer to `ContentUploaded(uri = ""gs://..."")`.
+",thisisnic,bug,open,2026-08-13T14:30:24Z,2026-12-04T11:54:40Z,0,https://github.com/tidyverse/ellmer/issues/1088,
 1074,consider a Chat field describing whether thinking is enabled,"A couple times in dependent packages, I've thought it would be useful to know whether a given ellmer Chat had thinking enabled or not. This is admittedly a hard problem, e.g. some models have thinking enabled by default but most don't, different models $x$ providers have different ways of parameterizing thinking, etc. That said, to be able to quickly reach for a best-guess `thinking` field with `c(""yes"", ""no"", NA_character_)` would be helpful.
 
 [One example in commons](https://github.com/posit-dev/commons/issues/14).

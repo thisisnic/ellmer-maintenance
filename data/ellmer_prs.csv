@@ -1,6 +1,21 @@
 number,title,body,user,labels,state,draft,created_at,updated_at,url
-1233,Update VCR skill trigger to make broader,Closes #1158 ,thisisnic,,open,FALSE,2026-11-20T22:39:49Z,2026-12-02T23:27:03Z,https://github.com/tidyverse/ellmer/pull/1233
-1232,Make tests which return dates less ambiguous,Fixes #1127 ,thisisnic,,open,FALSE,2026-11-20T22:34:48Z,2026-12-02T23:27:36Z,https://github.com/tidyverse/ellmer/pull/1232
+1244,Enable images on deepseek,"Fixes #1241
+
+TODO: test out properly locally myself before marking ready for review",thisisnic,,open,TRUE,2026-12-04T12:21:51Z,2026-12-04T12:22:45Z,https://github.com/tidyverse/ellmer/pull/1244
+1243,Turn off batch support for `chat_posit()`,"Fixes #1240.
+
+`chat_posit()` with a Claude model inherited batch support from the Anthropic provider, but the Posit gateway has no batches endpoint, so `batch_chat()` failed with an HTTP 404. It now errors up front with ""Batch requests are not currently supported by this provider"".
+",thisisnic,,open,FALSE,2026-12-04T12:13:36Z,2026-12-04T12:18:59Z,https://github.com/tidyverse/ellmer/pull/1243
+1242,Get Posit AI prices from `model-info.json`,"Fixes #1226.
+
+`chat_posit()` had no price for its default model, `claude-sonnet-5-5`, because the Posit prices came from a hard-coded list of model ids. They now come from https://assistant.posit.co/data/model-info.json, so new models get prices when the weekly update runs.
+
+- `data-raw/prices.R` builds the Posit rows from that file, keeping models with a `positAiPass` entry and applying the file's `markupMultiplier` to every model, including the open ones.
+- `models_posit()` now includes price columns, like the other `models_*()` functions.
+- The two live tool-calling tests now use `claude-sonnet-5-5` and `zai-org/GLM-5.3-Flash`, since the gateway no longer serves the models they used. I couldn't run these locally (my Posit AI trial has expired), so they are unverified.
+- Prices for models the gateway no longer serves (Claude 4.x, Fable 5, Gemma) are gone, as are the Posit `batches` rows, since the gateway has no batch endpoint (#1240).
+
+The diff to `data-raw/prices.json` also includes unrelated litellm changes picked up by regenerating the data.",thisisnic,,open,FALSE,2026-12-04T12:06:36Z,2026-12-04T12:19:41Z,https://github.com/tidyverse/ellmer/pull/1242
 1230,chore: test against r-lib/coro#81,"Do not merge. This draft runs ellmer's CI against [r-lib/coro#81](https://github.com/r-lib/coro/issues/81).
 
 [r-lib/coro#81](https://github.com/r-lib/coro/issues/81) makes `coro::async()` functions reject their promise for errors thrown before the first `await()`, instead of throwing from the call. Before, the same `stop()` was reported in two different ways depending on where it sat in the function body.
@@ -23,7 +38,6 @@ With concurrent tool calls, if an `on_tool_request` callback throws an error tha
 * After: each tool call returns a rejected promise, so the callback runs for every tool request before `promise_all()` rejects with the first error. Tools are still not called.
 
 The error that reaches the user is the same.",schloerke,,open,TRUE,2026-11-18T21:51:20Z,2026-11-18T21:51:20Z,https://github.com/tidyverse/ellmer/pull/1230
-1228,Add custom bullets to release checklist,Closes #1124 ,thisisnic,,open,FALSE,2026-11-13T16:34:01Z,2026-12-03T04:39:26Z,https://github.com/tidyverse/ellmer/pull/1228
 1215,fix(aws): count cache-write tokens as input tokens in chat_aws_bedrock(),"`chat_aws_bedrock()` under-reports input tokens whenever a request writes to the prompt cache.
 
 **Cause:** the Bedrock Converse `usage` object reports `cacheWriteInputTokens` separately from `inputTokens`. `value_tokens()` for `ProviderAWSBedrock` only read `inputTokens` and `cacheReadInputTokens`, so cache-write tokens were never counted. `chat_anthropic()` already adds `cache_creation_input_tokens` to `input`.
@@ -58,13 +72,7 @@ Implements OAuth for `chat_openrouter()`.
 They use a non-standard OAuth flow so it needed a bit more work to wire it all up than just standard httr OAuth functionality.
 
 The returned token has no expiry and can't be refreshed, and so have had to add in something that checks once per chat object whether the loaded key works, and if not, triggers the login flow again.
-
-I've not trimmed down the tests as much as I would otherwise, due to the amount of custom code here.
-
-TODO before marking ready for review:
-- [ ] Re-reread code/flow and compare with alternative approaches
-- [ ] Revisit which tests to keep/drop
-",thisisnic,,open,TRUE,2026-10-11T15:10:12Z,2026-10-11T16:44:44Z,https://github.com/tidyverse/ellmer/pull/1177
+",thisisnic,,open,FALSE,2026-10-11T15:10:12Z,2026-12-04T11:46:40Z,https://github.com/tidyverse/ellmer/pull/1177
 1163,Record all failed prompts in `.error`,"Fixes #1121 and #1126.
 
 `parallel_chat_structured()` and `batch_chat_structured()` now record extraction failures and incomplete responses in `.error` when returning a data frame. Affected rows get the usual missing values, even when a truncated response contains valid JSON.
