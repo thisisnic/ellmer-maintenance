@@ -2,7 +2,7 @@ number,title,body,user,labels,state,created_at,updated_at,comments,url,linked_pr
 1241,"`chat_deepseek()` docs say images are not supported, but they work","The known limitations for `chat_deepseek()` say ""Images are not supported"", but `content_image_url()` and `content_image_file()` both work with `deepseek-flash`. The docs should be updated and the commented-out image tests in `test-provider-deepseek.R` turned back on.
 
 PDFs are the real gap: `content_pdf_file()` fails with ""HTTP 400 Bad Request: file must have a file_id or file_data"", so that should be listed as the limitation instead.
-",thisisnic,bug,open,2026-12-04T11:54:29Z,2026-12-04T12:22:47Z,0,https://github.com/tidyverse/ellmer/issues/1241,1244
+",thisisnic,bug,open,2026-12-04T11:54:29Z,2026-12-04T18:28:00Z,0,https://github.com/tidyverse/ellmer/issues/1241,1244
 1240,`chat_posit()` reports batch support but the gateway has no batches endpoint,"`chat_posit()` with a Claude model inherits batch support from the Anthropic provider, so `batch_chat()` tries to submit and fails with ""HTTP 404 Not Found"" from `https://gateway.posit.ai/anthropic/v1/messages/batches`. It should report no batch support, the same way the file methods are already switched off for the gateway, so users get a clear error up front.
 ",thisisnic,bug,open,2026-12-04T11:54:26Z,2026-12-04T12:13:38Z,0,https://github.com/tidyverse/ellmer/issues/1240,1243
 1239,Allow on_tool_request() / on_tool_result() callbacks to modify the request and result?,"Would you be open to letting `on_tool_request()` / `on_tool_result()` callbacks modify the request and result?
@@ -552,10 +552,7 @@ Context: we hit this in [quallmer](https://github.com/quallmer/quallmer), which 
 Session info: ellmer 0.4.2, R 4.6.1, macOS.",kbenoit,bug,open,2026-09-03T01:52:37Z,2026-09-15T16:02:19Z,0,https://github.com/tidyverse/ellmer/issues/1121,1163
 1088,`chat_aws_bedrock()` doesn't stream thinking with the Converse API,"When thinking is enabled, `chat_aws_bedrock()` on the default Converse API only streams text. The thinking is included in the finished turn, but none of it arrives while streaming, unlike `chat_anthropic()`, which streams thinking as it is generated.
 
-Checked with `chat$stream(stream = ""content"")` on `us.anthropic.claude-sonnet-4-5-20250929-v1:0`: 17 `ContentText` chunks and no `ContentThinking` chunks, while the final turn has one of each.
-
-The other items originally listed here have moved to #1240 (`chat_posit()` batch support) and #1241 (`chat_deepseek()` images and PDFs). The Vertex file upload item is already handled: `file_upload()` now errors with a pointer to `ContentUploaded(uri = ""gs://..."")`.
-",thisisnic,bug,open,2026-08-13T14:30:24Z,2026-12-04T11:54:40Z,0,https://github.com/tidyverse/ellmer/issues/1088,
+Checked with `chat$stream(stream = ""content"")` on `us.anthropic.claude-sonnet-4-5-20250929-v1:0`: 17 `ContentText` chunks and no `ContentThinking` chunks, while the final turn has one of each.",thisisnic,bug,open,2026-08-13T14:30:24Z,2026-12-04T18:53:03Z,0,https://github.com/tidyverse/ellmer/issues/1088,1245
 1074,consider a Chat field describing whether thinking is enabled,"A couple times in dependent packages, I've thought it would be useful to know whether a given ellmer Chat had thinking enabled or not. This is admittedly a hard problem, e.g. some models have thinking enabled by default but most don't, different models $x$ providers have different ways of parameterizing thinking, etc. That said, to be able to quickly reach for a best-guess `thinking` field with `c(""yes"", ""no"", NA_character_)` would be helpful.
 
 [One example in commons](https://github.com/posit-dev/commons/issues/14).
