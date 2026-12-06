@@ -1,8 +1,40 @@
 number,title,body,user,labels,state,created_at,updated_at,comments,url,linked_prs
-1241,"`chat_deepseek()` docs say images are not supported, but they work","The known limitations for `chat_deepseek()` say ""Images are not supported"", but `content_image_url()` and `content_image_file()` both work with `deepseek-flash`. The docs should be updated and the commented-out image tests in `test-provider-deepseek.R` turned back on.
+1248,`stream_async()` blocks the R event loop until response headers arrive,"In a Shiny app, `chat$stream_async()` freezes the whole R process while the provider has not yet sent response headers. When the provider queues requests this can take minutes, and every other session on the same process is frozen meanwhile. We see this in production: a chat assistant (ellmer + shinychat) on Posit Connect, several users per R process.
 
-PDFs are the real gap: `content_pdf_file()` fails with ""HTTP 400 Bad Request: file must have a file_id or file_data"", so that should be listed as the limitation instead.
-",thisisnic,bug,open,2026-12-04T11:54:29Z,2026-12-04T18:28:00Z,0,https://github.com/tidyverse/ellmer/issues/1241,1244
+The cause is the connection open in `chat_perform_async_stream()` (`R/httr2.R`):
+
+```r
+resp <- req_perform_connection(req, blocking = FALSE)
+```
+
+`req_perform_connection()` waits synchronously for the headers even with `blocking = FALSE` (r-lib/httr2#918, #921). The body reads after that are already non-blocking thanks to `later::later_fd()`, so only this open step blocks, and it is the long step when the provider queues requests.
+
+r-lib/httr2#922 adds `req_perform_connection_promise()` (it builds on jeroen/curl#462, now merged in curl 8.3.0), and is planned for the next httr2 release. With it, the fix in ellmer is:
+
+```r
+if (has_connection_promise()) {
+  resp <- await(httr2::req_perform_connection_promise(req))
+} else {
+  resp <- req_perform_connection(req, blocking = FALSE)  # older httr2
+}
+```
+
+(an `if` statement rather than `resp <- if (...)`, since coro does not allow assigning an `if` that contains `await()`).
+
+**Verified, PR ready:** https://github.com/tidyverse/ellmer/compare/main...kaipingyang:ellmer:async-connection-open (ellmer main + curl 8.3.0 + httr2#922 at 5673dd5), against a local OpenAI-compatible server that delays the response headers:
+
+| | current ellmer | patched |
+|---|---|---|
+| 3 `stream_async()` calls in one process (headers after 15 s, after 8 s, immediate 429), 1 s `later` timer | all finished at ~27 s, one after another; timer silent until 26.4 s | 429 raised at 2.5 s (`httr2_http_429`), 8 s stream at 9.2 s, 15 s stream at 16.2 s; timer ticked every second |
+| shinychat app: user A asks (headers after 30 s), user B opens the app 3 s later in the same process | B's page ready after 32.6 s | B's page ready after 3.2 s; A's answer streams normally |
+
+The ellmer tests in `test-httr2.R`, `test-chat.R`, `test-chat-tools.R`, `test-otel.R` and the openai / openai-compatible / openrouter provider files pass with the patch. Happy to open the PR whenever suits you (e.g. after the httr2 release), or to adjust it, e.g. require the new httr2 instead of the fallback.",kaipingyang,,open,2026-12-06T11:26:06Z,2026-12-06T11:26:06Z,0,https://github.com/tidyverse/ellmer/issues/1248,
+1246,Update Bedrock tests to current models,"Two Bedrock tests record against older Anthropic models, which get called live whenever the cassettes are re-recorded. Sonnet 4.5 is now Legacy on Bedrock and will soon cost more.
+
+- The `aws-bedrock-thinking` test in `tests/testthat/test-provider-aws.R` hardcodes `us.anthropic.claude-sonnet-4-5-20250929-v1:0`; move it to Sonnet 5.5.
+- `chat_aws_bedrock_test()` in `R/provider-aws.R` defaults to `us.anthropic.claude-haiku-4-5-20251001-v1:0`; move it to Haiku 5.5.
+
+Both need their cassettes re-recorded afterwards.",thisisnic,upkeep,open,2026-12-06T10:03:26Z,2026-12-06T10:14:55Z,0,https://github.com/tidyverse/ellmer/issues/1246,1247
 1240,`chat_posit()` reports batch support but the gateway has no batches endpoint,"`chat_posit()` with a Claude model inherits batch support from the Anthropic provider, so `batch_chat()` tries to submit and fails with ""HTTP 404 Not Found"" from `https://gateway.posit.ai/anthropic/v1/messages/batches`. It should report no batch support, the same way the file methods are already switched off for the gateway, so users get a clear error up front.
 ",thisisnic,bug,open,2026-12-04T11:54:26Z,2026-12-04T12:13:38Z,0,https://github.com/tidyverse/ellmer/issues/1240,1243
 1239,Allow on_tool_request() / on_tool_result() callbacks to modify the request and result?,"Would you be open to letting `on_tool_request()` / `on_tool_result()` callbacks modify the request and result?

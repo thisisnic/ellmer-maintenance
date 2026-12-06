@@ -1,8 +1,8 @@
 number,title,body,user,labels,state,draft,created_at,updated_at,url
+1247,Update AWS Bedrock tests to use newer Anthropic model,Fixes #1246 - just uses newer model for a couple of tests and doesn't test now-deprecated parameters,thisisnic,,open,FALSE,2026-12-06T10:14:54Z,2026-12-06T10:15:05Z,https://github.com/tidyverse/ellmer/pull/1247
 1245,Stream thinking from `chat_aws_bedrock()` with the Converse API,"Fixes #1088.
 
 `chat_aws_bedrock()` with the Converse API now streams thinking as it is generated, like `chat_anthropic()` does. Previously the thinking only appeared in the finished turn.",thisisnic,,open,FALSE,2026-12-04T18:53:00Z,2026-12-04T18:54:16Z,https://github.com/tidyverse/ellmer/pull/1245
-1244,Update docs and tests for Deepseek since images and structured data now supported,Fixes #1241 ,thisisnic,,open,FALSE,2026-12-04T12:21:51Z,2026-12-05T14:22:03Z,https://github.com/tidyverse/ellmer/pull/1244
 1243,Turn off batch support for `chat_posit()`,"Fixes #1240.
 
 `chat_posit()` with a Claude model inherited batch support from the Anthropic provider, but the Posit gateway has no batches endpoint, so `batch_chat()` failed with an HTTP 404. It now errors up front with ""Batch requests are not currently supported by this provider"".
