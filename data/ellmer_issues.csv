@@ -634,7 +634,7 @@ This would also need to support API key authentication (via `x-goog-api-key head
 * ellmer version: 0.4.1
 * R version: [your R version]
 * Gateway path format: /v1beta1/publishers/google/models/{model}:{method}
-* Auth: x-goog-api-key header with API key",Tazinho,feature,open,2026-07-03T08:20:40Z,2026-08-31T10:18:16Z,1,https://github.com/tidyverse/ellmer/issues/1050,
+* Auth: x-goog-api-key header with API key",Tazinho,feature,open,2026-07-03T08:20:40Z,2026-12-08T07:33:55Z,2,https://github.com/tidyverse/ellmer/issues/1050,
 1017,"Tool definitions don't accept valid special characters for function names or arguments, such as ""ñ""","R functions that contain characters such as ""ñ"" (very common Spanish letter that produces a common problem in data science, as its used in the word _año_, meaning _year_) are completely valid in R, but they cause problems with `{ellmer}`
 
 Lets create a basic function that has `ñ` in its name and in its argument:
