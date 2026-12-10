@@ -45,16 +45,6 @@ Conversations recorded by older versions could hold unconverted values in the sa
 1245,Stream thinking from `chat_aws_bedrock()` with the Converse API,"Fixes #1088.
 
 `chat_aws_bedrock()` with the Converse API now streams thinking as it is generated, like `chat_anthropic()` does. Previously the thinking only appeared in the finished turn.",thisisnic,,open,FALSE,2026-12-04T18:53:00Z,2026-12-04T18:54:16Z,https://github.com/tidyverse/ellmer/pull/1245
-1242,Get Posit AI prices from `model-info.json`,"Fixes #1226.
-
-`chat_posit()` had no price for its default model, `claude-sonnet-5-5`, because the Posit prices came from a hard-coded list of model ids. They now come from https://assistant.posit.co/data/model-info.json, so new models get prices when the weekly update runs.
-
-- `data-raw/prices.R` builds the Posit rows from that file, keeping models with a `positAiPass` entry and applying the file's `markupMultiplier` to every model, including the open ones.
-- `models_posit()` now includes price columns, like the other `models_*()` functions.
-- The two live tool-calling tests now use `claude-sonnet-5-5` and `zai-org/GLM-5.3-Flash`, since the gateway no longer serves the models they used. I couldn't run these locally (my Posit AI trial has expired), so they are unverified.
-- Prices for models the gateway no longer serves (Claude 4.x, Fable 5, Gemma) are gone, as are the Posit `batches` rows, since the gateway has no batch endpoint (#1240).
-
-The diff to `data-raw/prices.json` also includes unrelated litellm changes picked up by regenerating the data.",thisisnic,,open,FALSE,2026-12-04T12:06:36Z,2026-12-07T16:46:32Z,https://github.com/tidyverse/ellmer/pull/1242
 1230,chore: test against r-lib/coro#81,"Do not merge. This draft runs ellmer's CI against [r-lib/coro#81](https://github.com/r-lib/coro/issues/81).
 
 [r-lib/coro#81](https://github.com/r-lib/coro/issues/81) makes `coro::async()` functions reject their promise for errors thrown before the first `await()`, instead of throwing from the call. Before, the same `stop()` was reported in two different ways depending on where it sat in the function body.

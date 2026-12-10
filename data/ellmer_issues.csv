@@ -145,7 +145,7 @@ loaded via a namespace (and not attached):
 ```
 
 ",zmeers,feature,open,2026-11-13T04:03:39Z,2026-11-13T15:55:34Z,2,https://github.com/tidyverse/ellmer/issues/1227,
-1226,Posit price list is missing the default model `claude-sonnet-5-5`,"`chat_posit()` defaults to `claude-sonnet-5-5`, but the Posit prices in `data-raw/prices.R` are derived from a hard-coded list of Claude models that stops at Sonnet 4.6 and Fable 5, so there is no price for the default model and cost estimates come back empty. Adding `claude-sonnet-5-5` to that list and letting the weekly price update regenerate the snapshot should fix it.",thisisnic,bug,open,2026-11-09T19:07:08Z,2026-12-04T12:06:39Z,3,https://github.com/tidyverse/ellmer/issues/1226,1242
+1226,Posit price list is missing the default model `claude-sonnet-5-5`,"`chat_posit()` defaults to `claude-sonnet-5-5`, but the Posit prices in `data-raw/prices.R` are derived from a hard-coded list of Claude models that stops at Sonnet 4.6 and Fable 5, so there is no price for the default model and cost estimates come back empty. Adding `claude-sonnet-5-5` to that list and letting the weekly price update regenerate the snapshot should fix it.",thisisnic,bug,open,2026-11-09T19:07:08Z,2026-12-04T12:06:39Z,3,https://github.com/tidyverse/ellmer/issues/1226,NA
 1220,Add clear guidance on testing,"As discussed in https://github.com/tidyverse/ellmer/pull/1192,  as people are using agents for writing tests, there's ambiguity in terms of how much it should be tested and exactly what we want to test.
 
 It would be useful, whether in a `CONTRIBUTING.md` or an `AGENTS.md` to have a clear explanation of test approach in ellmer, so that our approach is unambiguous.
