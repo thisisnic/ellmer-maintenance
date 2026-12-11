@@ -145,7 +145,6 @@ loaded via a namespace (and not attached):
 ```
 
 ",zmeers,feature,open,2026-11-13T04:03:39Z,2026-11-13T15:55:34Z,2,https://github.com/tidyverse/ellmer/issues/1227,
-1226,Posit price list is missing the default model `claude-sonnet-5-5`,"`chat_posit()` defaults to `claude-sonnet-5-5`, but the Posit prices in `data-raw/prices.R` are derived from a hard-coded list of Claude models that stops at Sonnet 4.6 and Fable 5, so there is no price for the default model and cost estimates come back empty. Adding `claude-sonnet-5-5` to that list and letting the weekly price update regenerate the snapshot should fix it.",thisisnic,bug,open,2026-11-09T19:07:08Z,2026-12-04T12:06:39Z,3,https://github.com/tidyverse/ellmer/issues/1226,NA
 1220,Add clear guidance on testing,"As discussed in https://github.com/tidyverse/ellmer/pull/1192,  as people are using agents for writing tests, there's ambiguity in terms of how much it should be tested and exactly what we want to test.
 
 It would be useful, whether in a `CONTRIBUTING.md` or an `AGENTS.md` to have a clear explanation of test approach in ellmer, so that our approach is unambiguous.
@@ -365,7 +364,7 @@ I don't have a strong preference about where this option should live in the ellm
 
 As far as I can tell, `api_args` does not provide an easy workaround because `mediaProcessing` belongs to the individual video `Part`, rather than to the top-level GenerateContent request.
 
-Thanks for considering it!",paithiov909,feature,open,2026-09-06T15:29:27Z,2026-09-15T11:43:56Z,1,https://github.com/tidyverse/ellmer/issues/1134,
+Thanks for considering it!",paithiov909,feature,open,2026-09-06T15:29:27Z,2026-12-11T10:33:06Z,2,https://github.com/tidyverse/ellmer/issues/1134,
 1130,"`Chat$chat()` docs don't list possible `echo` values, and `$chat_structured()` recommends deprecated `echo = ""text""`","The `echo` parameter on `Chat$chat()` says ""whether to emit the response to stdout as it is received"" but doesn't list the possible values; they're only enumerated on the `Chat` constructor. `$chat_structured()` and `$chat_structured_async()` tell users to set `echo = ""text""`, which `check_echo()` has treated as deprecated in favour of `""output""` since 0.2.0. Suggest listing `""none""`, `""output""`, and `""all""` on `$chat()` and replacing `""text""` with `""output""` in the structured methods.",thisisnic,upkeep,open,2026-09-04T16:23:58Z,2026-09-15T16:10:00Z,0,https://github.com/tidyverse/ellmer/issues/1130,
 1128,"Support `defer_loading` and tool search, now shipped by both Anthropic and OpenAI","An app with a large tool set pays for every tool schema on every request, and `ellmer` offers no way to avoid it short of registering and unregistering tools mid-conversation. That workaround is worse than the problem: tools render ahead of `system` and `messages`, so changing the tool set invalidates the prompt cache for the entire request — the manifest, the system prompt and every turn of history.
 
